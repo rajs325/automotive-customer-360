@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical guide to Automotive Customer 360: data quality, purchase propensity, customer defection, retention, offer matching, and measurable business outcomes.">
+  <title>Automotive Customer 360 | From Customer Data to Business Outcomes</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #5d6b78;
+      --brand: #153e5c;
+      --brand-2: #26749a;
+      --accent: #e8f2f7;
+      --line: #dce4e9;
+      --paper: #ffffff;
+      --bg: #f4f7f9;
+      --max: 980px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.72 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--brand-2); }
+    .hero {
+      color: white;
+      background: linear-gradient(135deg, #102f49 0%, #1d5877 100%);
+      padding: 76px 24px 64px;
+    }
+    .hero-inner, main, footer { max-width: var(--max); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #b9d9e8;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .76rem;
+      font-weight: 750;
+    }
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(2.3rem, 6vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .subtitle {
+      max-width: 740px;
+      margin: 24px 0 0;
+      color: #e1edf3;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+    .hero-note {
+      margin-top: 34px;
+      padding-left: 16px;
+      border-left: 3px solid #8fc7df;
+      color: #d5e8f1;
+      max-width: 760px;
+    }
+    main { padding: 34px 22px 72px; }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(24px, 5vw, 58px);
+      box-shadow: 0 12px 36px rgba(22, 48, 66, .06);
+    }
+    h2 {
+      margin: 2.4em 0 .65em;
+      padding-top: .45em;
+      border-top: 1px solid var(--line);
+      color: var(--brand);
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
+    h2:first-of-type { margin-top: 1.5em; }
+    h3 { margin: 1.6em 0 .45em; color: #244b64; font-size: 1.15rem; }
+    p { margin: .8em 0; }
+    ul, ol { padding-left: 1.4rem; }
+    li { margin: .35em 0; }
+    strong { color: #183c54; }
+    .lead { font-size: 1.12rem; color: #344957; }
+    .callout {
+      margin: 1.5em 0;
+      padding: 18px 22px;
+      background: var(--accent);
+      border-left: 4px solid var(--brand-2);
+      border-radius: 8px;
+      font-size: 1.05rem;
+    }
+    .tip {
+      margin: 1.25em 0;
+      padding: 16px 19px;
+      background: #f7f9fa;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+    .tip strong { display: block; margin-bottom: 3px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0 1.6em;
+      font-size: .94rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    th { background: #edf3f6; color: #244b64; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fafcfd; }
+    .formula {
+      display: block;
+      margin: 1em 0;
+      padding: 15px 18px;
+      background: #f0f5f8;
+      border: 1px solid #d7e4eb;
+      border-radius: 8px;
+      color: #173e57;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .toc {
+      margin: 0 0 2em;
+      padding: 20px 24px;
+      background: #f7fafb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .toc h2 { margin: 0 0 .6em; padding: 0; border: 0; font-size: 1.1rem; }
+    .toc ol { columns: 2; column-gap: 34px; margin: 0; }
+    .toc li { break-inside: avoid; margin: .25em 0; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .architecture {
+      padding: 18px;
+      background: #f7fafb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .architecture .layer {
+      margin: 8px auto;
+      max-width: 680px;
+      padding: 12px 16px;
+      border: 1px solid #cbdce5;
+      border-radius: 8px;
+      background: white;
+      font-weight: 650;
+      color: #214a63;
+    }
+    .architecture .arrow { color: #7895a5; font-size: 1.2rem; line-height: 1.2; }
+    .small { color: var(--muted); font-size: .9rem; }
+    footer {
+      padding: 0 24px 42px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+    @media (max-width: 650px) {
+      .hero { padding: 54px 22px 46px; }
+      main { padding: 18px 12px 42px; }
+      article { border-radius: 12px; padding: 24px 19px; }
+      .toc ol { columns: 1; }
+      table { display: block; overflow-x: auto; white-space: normal; }
+      th, td { min-width: 135px; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { padding: 35px 0; background: white; color: var(--ink); }
+      .hero .eyebrow, .hero-note, .subtitle { color: var(--muted); }
+      article { box-shadow: none; border: 0; padding: 0; }
+      main { padding: 0; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Automotive data &amp; customer experience</p>
+      <h1>Automotive Customer 360</h1>
+      <p class="subtitle">Stop chasing perfect data. Start driving business outcomes.</p>
+      <p class="hero-note">A practical guide to turning fragmented customer information into better sales, service, retention, and loyalty decisions.</p>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <p class="lead">Automotive companies have invested heavily in CRM platforms, dealer management systems (DMS), connected vehicle technologies, digital retailing, warranty systems, and marketing automation. Yet many still struggle to answer fundamental questions about who their customers are, what they need next, and how to keep them in the brand ecosystem.</p>
+
+      <p>The challenge is rarely the absence of data. It is the fragmentation of data across systems, inconsistent customer identifiers, varying data quality, and the inability to translate customer information into actionable business decisions.</p>
+
+      <div class="callout"><strong>Customer 360 is not about building a perfect customer database. It is about making better customer decisions using the data you already have.</strong></div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <h2>In this article</h2>
+        <ol>
+          <li><a href="#business-problem">Start with the business problem</a></li>
+          <li><a href="#data-quality">Measure data quality</a></li>
+          <li><a href="#profile">Build the Customer 360 profile</a></li>
+          <li><a href="#purchase">Calculate purchase propensity</a></li>
+          <li><a href="#defection">Identify customers at risk</a></li>
+          <li><a href="#retention">Increase customer lifetime value</a></li>
+          <li><a href="#offers">Match customers with offers</a></li>
+          <li><a href="#measurement">Measure campaign effectiveness</a></li>
+          <li><a href="#architecture">Technology architecture</a></li>
+          <li><a href="#roadmap">A practical 90-day roadmap</a></li>
+        </ol>
+      </nav>
+
+      <section id="business-problem">
+        <h2>1. Start with the business problem, not the data platform</h2>
+        <p>One common mistake organizations make is starting their Customer 360 journey by trying to consolidate every customer record from every available system. This can become an expensive, multi-year exercise without delivering immediate business value.</p>
+        <p>Instead, begin with specific business use cases.</p>
+        <table>
+          <thead><tr><th>Business objective</th><th>Customer 360 application</th></tr></thead>
+          <tbody>
+            <tr><td>Increase vehicle sales</td><td>Identify customers with high purchase propensity</td></tr>
+            <tr><td>Improve service revenue</td><td>Identify customers likely to need maintenance</td></tr>
+            <tr><td>Reduce customer defection</td><td>Identify customers likely to service elsewhere or switch brands</td></tr>
+            <tr><td>Increase customer retention</td><td>Identify customers at risk of leaving</td></tr>
+            <tr><td>Improve campaign ROI</td><td>Match customers with relevant offers</td></tr>
+            <tr><td>Improve customer experience</td><td>Create consistent interactions across channels</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><strong>Practical tip</strong>Choose two or three use cases with measurable financial outcomes. Identify the minimum customer attributes required to execute those use cases before attempting an enterprise-wide consolidation program.</div>
+      </section>
+
+      <section id="data-quality">
+        <h2>2. Measure data quality based on business usability, not perfection</h2>
+        <p>Customer data quality is one of the biggest challenges in an automotive ecosystem. A customer may appear differently across CRM, DMS, vehicle registration, connected vehicle, and marketing systems. Identity resolution helps determine whether those records represent the same person, household, or vehicle relationship.</p>
+        <h3>Measure quality across multiple dimensions</h3>
+        <table>
+          <thead><tr><th>Dimension</th><th>What to measure</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Completeness</td><td>Percentage of populated attributes</td><td>92% of records have an email</td></tr>
+            <tr><td>Validity</td><td>Percentage meeting business rules</td><td>98% of emails have valid formats</td></tr>
+            <tr><td>Accuracy</td><td>Percentage verified against trusted sources</td><td>95% of sampled phone numbers are correct</td></tr>
+            <tr><td>Consistency</td><td>Agreement across source systems</td><td>88% of matching records have consistent addresses</td></tr>
+            <tr><td>Timeliness</td><td>How current the information is</td><td>90% of service records updated within 24 hours</td></tr>
+            <tr><td>Uniqueness</td><td>Duplicate customer records</td><td>8% potential duplicates</td></tr>
+          </tbody>
+        </table>
+        <p>A simple weighted data quality score can provide a baseline:</p>
+        <span class="formula">Data Quality Score = Σ (Dimension Score × Dimension Weight)</span>
+        <table>
+          <thead><tr><th>Dimension</th><th>Score</th><th>Weight</th><th>Contribution</th></tr></thead>
+          <tbody>
+            <tr><td>Completeness</td><td>90%</td><td>20%</td><td>18.00</td></tr>
+            <tr><td>Validity</td><td>95%</td><td>20%</td><td>19.00</td></tr>
+            <tr><td>Accuracy</td><td>85%</td><td>25%</td><td>21.25</td></tr>
+            <tr><td>Consistency</td><td>88%</td><td>20%</td><td>17.60</td></tr>
+            <tr><td>Timeliness</td><td>90%</td><td>15%</td><td>13.50</td></tr>
+            <tr><th colspan="3">Overall score</th><th>89.35%</th></tr>
+          </tbody>
+        </table>
+
+        <h3>Why 100% data purity is unnecessary</h3>
+        <p>Imagine a service campaign targeting customers whose vehicles are approaching a scheduled maintenance interval. You have 100,000 customer records: 70,000 have a verified email address, 20,000 have a verified phone number but no email, and 10,000 have incomplete contact information.</p>
+        <p>Would you delay the campaign until all 100,000 records are corrected? Probably not. You can execute against the verified and eligible audience using the available channels, while progressively improving the remaining records.</p>
+        <p>The important consideration is whether missing information materially changes the decision or creates unacceptable risk.</p>
+
+        <h3>Set quality thresholds by use case</h3>
+        <table>
+          <thead><tr><th>Use case</th><th>Critical attributes</th><th>Illustrative starting threshold</th></tr></thead>
+          <tbody>
+            <tr><td>Email campaign</td><td>Verified email, consent, customer eligibility</td><td>95%</td></tr>
+            <tr><td>Service reminder</td><td>VIN, ownership, maintenance interval</td><td>95%</td></tr>
+            <tr><td>Purchase propensity</td><td>Vehicle age, ownership history, engagement</td><td>85%</td></tr>
+            <tr><td>Defection prediction</td><td>Service history, ownership, complaints</td><td>85%</td></tr>
+            <tr><td>Customer segmentation</td><td>Vehicle, lifecycle, purchase behavior</td><td>80%</td></tr>
+          </tbody>
+        </table>
+        <p class="small">These are illustrative starting targets, not universal industry standards. Validate them through campaign performance and model testing.</p>
+        <div class="tip"><strong>Practical tip</strong>Define “minimum viable customer data” for each use case: the smallest set of reliable attributes needed to execute a business decision. Improve the remaining data progressively.</div>
+      </section>
+
+      <section id="profile">
+        <h2>3. Build a Customer 360 profile around identity and relationships</h2>
+        <p>A Customer 360 profile should not simply be a collection of customer attributes. It should represent the relationships between a customer, their vehicles, purchases, service experiences, and interactions with the brand.</p>
+        <h3>Core profile dimensions</h3>
+        <ul>
+          <li><strong>Customer identity:</strong> customer ID, name, email, phone, address, preferred channel, consent, and communication preferences.</li>
+          <li><strong>Vehicle ownership:</strong> VIN, make, model, trim, purchase date, vehicle age, ownership status, and lease or financing information where available.</li>
+          <li><strong>Sales interactions:</strong> website visits, vehicle configuration activity, dealer inquiries, test drives, previous purchases, and trade-in activity.</li>
+          <li><strong>Service interactions:</strong> service visits, maintenance history, warranty claims, repair history, complaints, and appointment cancellations.</li>
+          <li><strong>Digital engagement:</strong> connected vehicle activity where consented and available, mobile app usage, website engagement, and campaign responses.</li>
+        </ul>
+        <p>VIN can be a strong vehicle-level identifier, but it does not automatically establish the current owner. Ownership changes, shared vehicles, household relationships, and dealer data variations must be considered. An email address alone should not be treated as a permanent customer identifier.</p>
+        <div class="tip"><strong>Practical tip</strong>Maintain separate customer, household, vehicle, and ownership relationship entities. This avoids treating one vehicle as permanently belonging to one customer.</div>
+      </section>
+
+      <section id="purchase">
+        <h2>4. Calculate customer propensity to purchase a new vehicle</h2>
+        <p>Rather than sending the same promotional campaign to every customer, use customer behavior and ownership signals to prioritize promising prospects.</p>
+        <h3>Useful purchase signals</h3>
+        <ol>
+          <li>Vehicle age and proximity to a typical replacement cycle.</li>
+          <li>Ownership tenure.</li>
+          <li>Lease or financing maturity.</li>
+          <li>Recent dealer engagement, inquiries, or test drives.</li>
+          <li>Digital behavior, such as vehicle configuration or pricing exploration.</li>
+          <li>Increasing service costs relative to vehicle value.</li>
+          <li>Known changes in vehicle requirements, where appropriately sourced.</li>
+        </ol>
+        <h3>Start with a transparent scoring model</h3>
+        <table>
+          <thead><tr><th>Customer signal</th><th>Illustrative weight</th></tr></thead>
+          <tbody>
+            <tr><td>Vehicle age greater than 5 years</td><td>20</td></tr>
+            <tr><td>Ownership tenure greater than 4 years</td><td>15</td></tr>
+            <tr><td>Lease or financing maturity approaching</td><td>20</td></tr>
+            <tr><td>Recent vehicle configuration activity</td><td>15</td></tr>
+            <tr><td>Recent dealership inquiry</td><td>15</td></tr>
+            <tr><td>Increasing service expenditure</td><td>10</td></tr>
+            <tr><td>Previous purchase engagement</td><td>5</td></tr>
+            <tr><th>Total</th><th>100</th></tr>
+          </tbody>
+        </table>
+        <p>Assign points based on whether each signal is present and how strongly it applies. The resulting score can be used to create high-, medium-, and low-propensity segments.</p>
+        <table>
+          <thead><tr><th>Customer</th><th>Illustrative score</th><th>Segment</th></tr></thead>
+          <tbody>
+            <tr><td>Customer A</td><td>85</td><td>High propensity</td></tr>
+            <tr><td>Customer B</td><td>65</td><td>Medium propensity</td></tr>
+            <tr><td>Customer C</td><td>30</td><td>Low propensity</td></tr>
+          </tbody>
+        </table>
+        <h3>Move from scoring to machine learning</h3>
+        <p>Once sufficient historical data is available, consider logistic regression, Random Forest, Gradient Boosting, or XGBoost. Define the target as whether a customer purchases a vehicle within a chosen prediction window, such as 90 or 180 days.</p>
+        <span class="formula">Purchase Propensity = P(Purchase within the defined period | Customer attributes and behavior)</span>
+        <p>A model might estimate 78%, 42%, and 12% purchase probabilities for three customers. These are probabilities, not guarantees. Validate calibration and evaluate precision, recall, lift, and performance across customer segments.</p>
+        <div class="tip"><strong>Practical tip</strong>Start with rules-based scoring because business teams can understand and challenge it. Use historical outcomes to calibrate the weights and then augment or replace the score with machine learning.</div>
+      </section>
+
+      <section id="defection">
+        <h2>5. Identify customers most likely to defect</h2>
+        <p>Customer defection can mean different things in automotive. A customer may stop visiting an authorized dealership but continue owning the vehicle. Another may replace the vehicle with a competitor's brand. Treat service defection and brand defection as distinct outcomes.</p>
+        <h3>Potential defection signals</h3>
+        <table>
+          <thead><tr><th>Signal</th><th>Potential interpretation</th></tr></thead>
+          <tbody>
+            <tr><td>Declining service frequency</td><td>Customer may be using another service provider</td></tr>
+            <tr><td>Missed maintenance interval</td><td>Reduced engagement with the dealership</td></tr>
+            <tr><td>Multiple unresolved complaints</td><td>Dissatisfaction with the experience</td></tr>
+            <tr><td>Increasing repair costs</td><td>Customer may be considering replacement</td></tr>
+            <tr><td>Declining digital engagement</td><td>Reduced brand interaction</td></tr>
+            <tr><td>No response to previous campaigns</td><td>Reduced engagement</td></tr>
+          </tbody>
+        </table>
+        <p>These signals are not proof of defection. A customer may have moved, sold the vehicle, or changed their maintenance schedule. Context and data freshness matter.</p>
+        <h3>Build an initial defection risk score</h3>
+        <table>
+          <thead><tr><th>Customer signal</th><th>Illustrative risk points</th></tr></thead>
+          <tbody>
+            <tr><td>No service visit beyond expected interval</td><td>25</td></tr>
+            <tr><td>Multiple unresolved complaints</td><td>20</td></tr>
+            <tr><td>Significant decline in engagement</td><td>15</td></tr>
+            <tr><td>Declined recommended repairs</td><td>15</td></tr>
+            <tr><td>Competitor vehicle research, where available and appropriately sourced</td><td>15</td></tr>
+            <tr><td>Missed service appointment</td><td>10</td></tr>
+            <tr><th>Total</th><th>100</th></tr>
+          </tbody>
+        </table>
+        <p>Illustrative segments could be high risk (70–100), medium risk (40–69), and low risk (0–39). Test these thresholds against actual customer outcomes.</p>
+        <h3>Prediction is only half the job</h3>
+        <p>A customer with an overdue service visit, declined repairs, and unresolved concerns may need a human conversation—not another generic coupon. A retention workflow could:</p>
+        <ol>
+          <li>Have a service representative contact the customer.</li>
+          <li>Understand why previous repairs were declined.</li>
+          <li>Provide a transparent estimate.</li>
+          <li>Offer a convenient appointment.</li>
+          <li>Apply an appropriate incentive when the economics justify it.</li>
+        </ol>
+        <div class="tip"><strong>Practical tip</strong>Do not measure a defection model solely by predictive accuracy. Measure how many at-risk customers are retained through targeted intervention, ideally against a control group.</div>
+      </section>
+
+      <section id="retention">
+        <h2>6. Increase customer lifetime value and make customers stay longer</h2>
+        <p>Customer retention should be treated as a continuous lifecycle strategy, not a collection of disconnected campaigns.</p>
+        <table>
+          <thead><tr><th>Customer lifecycle</th><th>Opportunity</th></tr></thead>
+          <tbody>
+            <tr><td>New owner</td><td>Welcome programs and ownership education</td></tr>
+            <tr><td>First 90 days</td><td>Connected vehicle and app adoption</td></tr>
+            <tr><td>6–12 months</td><td>Maintenance reminders</td></tr>
+            <tr><td>2–3 years</td><td>Service loyalty and warranty engagement</td></tr>
+            <tr><td>4–6 years</td><td>Replacement vehicle consideration</td></tr>
+            <tr><td>Long-term owner</td><td>Upgrade, trade-in, and loyalty programs</td></tr>
+          </tbody>
+        </table>
+        <h3>Calculate customer lifetime value</h3>
+        <p>A simplified model is:</p>
+        <span class="formula">CLV = Annual Customer Contribution × Expected Retention Period</span>
+        <p>For example, assume a customer generates $600 in annual service contribution, $300 in parts and accessories contribution, and $1,500 in annualized expected contribution from future vehicle purchases. Total annualized contribution is $2,400.</p>
+        <p>With an expected relationship period of five years:</p>
+        <span class="formula">$2,400 × 5 years = $12,000 simplified CLV</span>
+        <p>This illustration should be refined to account for acquisition costs, servicing costs, variable margins, discount rates, and the probability of future purchases.</p>
+        <h3>Practical retention strategies</h3>
+        <ul>
+          <li><strong>Proactive maintenance:</strong> Use vehicle age, mileage, and service history to anticipate maintenance requirements.</li>
+          <li><strong>Service convenience:</strong> Identify customers who cancel appointments or face travel friction and offer convenient options.</li>
+          <li><strong>Personalized ownership experiences:</strong> Tailor communication to vehicle type, ownership stage, and customer needs.</li>
+          <li><strong>Loyalty programs:</strong> Reward continued engagement, scheduled maintenance, and repeat purchases.</li>
+          <li><strong>Early intervention:</strong> Identify declining engagement before the customer disappears from the ecosystem.</li>
+        </ul>
+        <div class="tip"><strong>Practical tip</strong>Create a lifecycle dashboard showing the number of customers entering and leaving each stage every month. It makes relationship leakage visible and measurable.</div>
+      </section>
+
+      <section id="offers">
+        <h2>7. Match customers with the right offers</h2>
+        <p>Many automotive marketing organizations still rely on broad campaigns: service discounts, special financing, trade-in promotions, seasonal maintenance offers, and new vehicle incentives. The same offer, however, is not relevant to customers with very different needs.</p>
+        <h3>Match the offer to the customer situation</h3>
+        <table>
+          <thead><tr><th>Customer profile</th><th>Business opportunity</th><th>Recommended offer</th></tr></thead>
+          <tbody>
+            <tr><td>Vehicle owner approaching replacement cycle</td><td>New vehicle sale</td><td>Trade-in incentive</td></tr>
+            <tr><td>Lease ending in 90 days</td><td>Lease renewal</td><td>Lease loyalty program</td></tr>
+            <tr><td>Customer with overdue maintenance</td><td>Service revenue</td><td>Maintenance package</td></tr>
+            <tr><td>High-value customer with declining service visits</td><td>Retention</td><td>Service loyalty incentive</td></tr>
+            <tr><td>Customer with increasing repair costs</td><td>Vehicle replacement</td><td>Upgrade or trade-in assessment</td></tr>
+            <tr><td>New vehicle owner</td><td>Engagement</td><td>Ownership benefits</td></tr>
+          </tbody>
+        </table>
+        <h3>Build a customer-to-offer matching score</h3>
+        <p>A simple matching framework can combine four dimensions:</p>
+        <ol>
+          <li>Customer propensity: How likely is the customer to respond?</li>
+          <li>Customer eligibility: Does the customer qualify?</li>
+          <li>Customer value: What is the expected financial contribution?</li>
+          <li>Offer relevance: Does the offer address the customer's current needs?</li>
+        </ol>
+        <span class="formula">Offer Score = (Propensity × 40%) + (Relevance × 30%) + (Customer Value × 20%) + (Engagement × 10%)</span>
+        <p>Normalize each input to a common 0–100 scale. For example:</p>
+        <table>
+          <thead><tr><th>Offer</th><th>Propensity</th><th>Relevance</th><th>Value</th><th>Engagement</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>New vehicle upgrade</td><td>85</td><td>90</td><td>80</td><td>75</td><td>84.5</td></tr>
+            <tr><td>Service discount</td><td>60</td><td>50</td><td>65</td><td>70</td><td>58.5</td></tr>
+            <tr><td>Extended warranty</td><td>70</td><td>75</td><td>80</td><td>60</td><td>71.5</td></tr>
+          </tbody>
+        </table>
+        <p>The new vehicle upgrade ranks highest in this example. But a high score should not automatically trigger a campaign. First validate inventory, geographic availability, financing eligibility, offer expiration, customer consent, and contact-frequency rules.</p>
+        <div class="tip"><strong>Practical tip</strong>Start with 10–15 business-approved offers and define eligibility rules for each customer segment. Expand the catalog as the matching engine matures.</div>
+      </section>
+
+      <section id="measurement">
+        <h2>8. Measure campaign effectiveness beyond open rates and clicks</h2>
+        <p>Email opens and clicks are useful operational metrics, but they do not necessarily translate into incremental revenue. Customer 360 should be measured through business outcomes.</p>
+        <table>
+          <thead><tr><th>Metric</th><th>What it tells you</th></tr></thead>
+          <tbody>
+            <tr><td>Campaign conversion rate</td><td>Percentage of targeted customers who converted</td></tr>
+            <tr><td>Incremental sales</td><td>Additional purchases attributable to the campaign</td></tr>
+            <tr><td>Service retention rate</td><td>Customers continuing to use authorized service</td></tr>
+            <tr><td>Customer defection rate</td><td>Customers lost over a defined period</td></tr>
+            <tr><td>Offer redemption rate</td><td>Customers who used the offer</td></tr>
+            <tr><td>Average revenue per customer</td><td>Financial contribution per customer</td></tr>
+            <tr><td>Customer lifetime value</td><td>Long-term customer economics</td></tr>
+            <tr><td>Incremental campaign ROI</td><td>Financial return attributable to the campaign</td></tr>
+          </tbody>
+        </table>
+        <h3>Use a control group</h3>
+        <p>Suppose a service promotion is sent to 9,000 customers, while 1,000 similar customers are held out as a randomly selected control group.</p>
+        <ul>
+          <li>Campaign group conversion: 10%</li>
+          <li>Control group conversion: 6%</li>
+        </ul>
+        <span class="formula">Incremental conversion = 10% − 6% = 4 percentage points</span>
+        <span class="formula">Estimated incremental appointments = 9,000 × 4% = 360</span>
+        <p>The 360 estimated additional appointments provide a better indication of campaign impact than simply reporting all bookings from the campaign group. A sound experiment should also check that the groups are comparable and that outcomes are measured over the same period.</p>
+      </section>
+
+      <section id="architecture">
+        <h2>9. Recommended technology architecture</h2>
+        <p>An effective Automotive Customer 360 ecosystem does not necessarily require replacing existing CRM, DMS, or marketing applications. The goal is to integrate existing systems, establish a reliable customer data foundation, and make customer intelligence available to business applications.</p>
+        <div class="architecture" role="img" aria-label="Conceptual Automotive Customer 360 architecture from data sources through integration, customer data foundation, intelligence, activation, and measurement">
+          <div class="layer">DATA SOURCES<br><span class="small">CRM · DMS · Sales · Service · Warranty · Connected vehicle · Web &amp; mobile</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer">DATA INGESTION &amp; INTEGRATION<br><span class="small">Batch · APIs · Event streaming · Change Data Capture</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer">CUSTOMER DATA FOUNDATION<br><span class="small">Identity resolution · VIN and ownership relationships · Quality · Profile consolidation</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer">CUSTOMER INTELLIGENCE<br><span class="small">Segmentation · Purchase propensity · Defection prediction · CLV · Offer recommendations</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer">ACTIVATION<br><span class="small">CRM · Dealer portals · Email &amp; SMS · Marketing automation · Customer service · Digital channels</span></div>
+          <div class="arrow">↓</div>
+          <div class="layer">MEASUREMENT &amp; FEEDBACK<br><span class="small">Conversion · Incremental revenue · Retention · Model performance · Customer experience</span></div>
+        </div>
+        <p>The technology can use an organization's existing cloud and data ecosystem, including platforms such as Databricks, Snowflake, AWS, Azure, and existing CRM or marketing automation solutions.</p>
+        <p>The important architectural principle is to separate customer data management, predictive intelligence, business decisioning, and campaign activation. This allows individual capabilities to evolve without replacing the entire technology landscape.</p>
+      </section>
+
+      <section id="roadmap">
+        <h2>10. A practical 90-day Customer 360 implementation roadmap</h2>
+        <p>Organizations do not need to spend years building a complete Customer 360 platform before demonstrating value. A focused 90-day initiative can establish the foundation and deliver an initial business outcome.</p>
+        <h3>Days 1–30: Understand and assess</h3>
+        <ul>
+          <li>Identify two priority business use cases.</li>
+          <li>Inventory customer data sources and identifiers.</li>
+          <li>Assess completeness, validity, duplication, and freshness.</li>
+          <li>Define minimum viable customer attributes.</li>
+          <li>Establish baseline business metrics.</li>
+        </ul>
+        <p><strong>Deliverable:</strong> Customer data assessment and prioritized use-case roadmap.</p>
+        <h3>Days 31–60: Build and validate</h3>
+        <ul>
+          <li>Ingest selected CRM, DMS, sales, and service datasets.</li>
+          <li>Establish customer and vehicle relationships.</li>
+          <li>Implement initial identity resolution.</li>
+          <li>Create customer segments and initial propensity or defection scores.</li>
+          <li>Validate results with business stakeholders.</li>
+        </ul>
+        <p><strong>Deliverable:</strong> Initial Customer 360 dataset and predictive scoring prototype.</p>
+        <h3>Days 61–90: Activate and measure</h3>
+        <ul>
+          <li>Select a targeted customer segment.</li>
+          <li>Match customers with relevant offers.</li>
+          <li>Launch a controlled sales or service campaign.</li>
+          <li>Measure incremental conversion against a control group.</li>
+          <li>Identify improvements for the next iteration.</li>
+        </ul>
+        <p><strong>Deliverable:</strong> An operational Customer 360 use case with measurable business results.</p>
+      </section>
+
+      <section>
+        <h2>Final thoughts: Customer 360 is a business capability, not a data consolidation project</h2>
+        <p>The automotive industry is moving toward increasingly connected, personalized, and digitally enabled customer experiences. However, the organizations that succeed will not necessarily be those with the cleanest customer databases or the most sophisticated data platforms.</p>
+        <p>They will be the organizations that can:</p>
+        <ol>
+          <li>Understand customers across different touchpoints.</li>
+          <li>Identify meaningful customer behavior patterns.</li>
+          <li>Predict future customer needs.</li>
+          <li>Recognize customers at risk of leaving.</li>
+          <li>Deliver relevant products, services, and offers.</li>
+          <li>Measure the incremental business value of every intervention.</li>
+        </ol>
+        <div class="callout"><strong>Perfect data is not a prerequisite for meaningful business outcomes.</strong> Start with reliable data, focus on a specific business problem, establish measurable success criteria, and progressively improve the customer intelligence capability.</div>
+        <p>The ultimate objective is simple: <strong>Know your customer well enough to make the next interaction more relevant than the last one.</strong></p>
+        <p>That is the real value of Automotive Customer 360.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>Automotive Customer 360 · A practical, vendor-neutral perspective on customer data and business outcomes.</p>
+  </footer>
+</body>
+</html>
